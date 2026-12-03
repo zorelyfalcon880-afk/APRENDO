@@ -1,0 +1,5 @@
+Aquí van las fotos y pictogramas de APRENDO.
+Cada subcarpeta corresponde a un tipo de imagen (dinero, ropa, alimentos, lugares, senales, objetos, animales, personas, pictogramas).
+La lista exacta de nombres de archivo está en IMAGENES_A_CONSEGUIR.md.
+Si una imagen no está, APRENDO muestra un dibujo temporal. Cuando la agregues con el nombre correcto, aparece sola.
+Anota el origen de cada foto en CREDITOS.txt.

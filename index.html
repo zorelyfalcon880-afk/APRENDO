@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-PE" class="tam0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f8a">
+  <meta name="description" content="APRENDO: plataforma educativa accesible para niños, adolescentes y adultos con discapacidad intelectual. Funciona sin internet.">
+  <title>APRENDO | Aprender para la vida</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="APRENDO">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="saltar" href="#pantalla">Saltar al contenido</a>
+
+  <!-- Barra fija: Volver, Inicio, Logros, Ajustes y Salir siempre visibles -->
+  <header class="barra-sup" role="banner">
+    <nav class="nav" aria-label="Navegación principal">
+      <button type="button" id="bVolver" class="nav-btn"><span class="ico" aria-hidden="true">⬅️</span><span class="lbl">Volver</span></button>
+      <button type="button" id="bInicio" class="nav-btn"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Inicio</span></button>
+    </nav>
+    <div class="marca" aria-hidden="true"><span class="marca-flor">🌻</span><span>APRENDO</span></div>
+    <nav class="nav der" aria-label="Opciones">
+      <button type="button" id="bMostrarSol" class="nav-btn solo-sin-sol" aria-label="Mostrar a Sol"><span class="ico" aria-hidden="true">🌻</span><span class="lbl">Sol</span></button>
+      <button type="button" id="bLogros" class="nav-btn" aria-label="Mis logros"><span class="ico" aria-hidden="true">🏆</span><span class="lbl">Logros</span></button>
+      <button type="button" id="bAjustes" class="nav-btn"><span class="ico" aria-hidden="true">⚙️</span><span class="lbl">Ajustes</span></button>
+      <button type="button" id="bSalir" class="nav-btn salir"><span class="ico" aria-hidden="true">🚪</span><span class="lbl">Salir</span></button>
+    </nav>
+  </header>
+
+  <main id="pantalla" tabindex="-1" aria-live="off"></main>
+
+  <!-- Sol: vive en su propia franja inferior para no tapar el contenido -->
+  <aside id="solbar" aria-label="Sol, tu compañera">
+    <svg id="sol" viewBox="0 0 200 280" role="button" tabindex="0" aria-label="Sol, la mascota girasol. Tócala para escuchar un saludo.">
+      <g class="cuerpo-sol">
+        <path class="hoja izq" d="M96 205 C70 170 30 175 18 195 C40 215 80 215 96 205Z" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/>
+        <path class="hoja der" d="M104 205 C130 170 170 175 182 195 C160 215 120 215 104 205Z" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/>
+        <rect x="95" y="120" width="10" height="90" rx="5" fill="#5cb85c" stroke="#2e7d32" stroke-width="2"/>
+        <g><path d="M97 208 L88 252" stroke="#6bbf59" stroke-width="7" stroke-linecap="round"/><ellipse cx="82" cy="257" rx="15" ry="7" fill="#7ccf5f" stroke="#2e7d32" stroke-width="2"/></g>
+        <g><path d="M103 208 L112 252" stroke="#6bbf59" stroke-width="7" stroke-linecap="round"/><ellipse cx="118" cy="257" rx="15" ry="7" fill="#7ccf5f" stroke="#2e7d32" stroke-width="2"/></g>
+        <g class="petalos" id="petalos"></g>
+        <circle cx="100" cy="90" r="42" fill="#ffd93b" stroke="#e8a900" stroke-width="3"/>
+        <g><ellipse class="ojo" cx="85" cy="85" rx="7" ry="9" fill="#1b1b1b"/><circle cx="87" cy="81" r="2.5" fill="#fff"/><ellipse class="ojo" cx="115" cy="85" rx="7" ry="9" fill="#1b1b1b"/><circle cx="117" cy="81" r="2.5" fill="#fff"/></g>
+        <path d="M76 70 q6-5 12-2M112 68 q6-3 12 2" stroke="#a0561f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="73" cy="102" r="7" fill="#ff9aa2" opacity=".6"/><circle cx="127" cy="102" r="7" fill="#ff9aa2" opacity=".6"/>
+        <path class="boca" d="M86 104 Q100 122 114 104 Z" fill="#e8505b" stroke="#a02030" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <p id="burbuja" role="status" aria-live="polite">¡Hola! Soy Sol.</p>
+    <div class="sol-btns">
+      <button type="button" id="bOirSol" class="sol-mini" aria-label="Escuchar lo que dice Sol">🔊</button>
+      <button type="button" id="bOcultarSol" class="sol-mini" aria-label="Ocultar a Sol">✕</button>
+    </div>
+  </aside>
+
+  <div id="confeti" aria-hidden="true"></div>
+  <noscript><p class="panel">APRENDO necesita JavaScript activado para funcionar.</p></noscript>
+
+  <!-- Núcleo -->
+  <script src="js/util.js"></script>
+  <script src="js/imagenes.js"></script>
+  <script src="js/motor.js"></script>
+  <!-- Tipos de ejercicios -->
+  <script src="js/tipos/lectura.js"></script>
+  <script src="js/tipos/dinero.js"></script>
+  <script src="js/tipos/tiempo.js"></script>
+  <script src="js/tipos/vida.js"></script>
+  <script src="js/tipos/juegos.js"></script>
+  <script src="js/tipos/interactivos.js"></script>
+  <!-- Bancos de ejercicios (datos) -->
+  <script src="js/datos/lectura.js"></script>
+  <script src="js/datos/numeros.js"></script>
+  <script src="js/datos/dinero.js"></script>
+  <script src="js/datos/ropa.js"></script>
+  <script src="js/datos/vida.js"></script>
+  <script src="js/datos/comunidad.js"></script>
+  <script src="js/datos/descubro.js"></script>
+  <script src="js/datos/adolescentes.js"></script>
+  <script src="js/datos/adultos.js"></script>
+  <script src="js/datos/juegos.js"></script>
+  <script src="js/datos/interactivos.js"></script>
+  <!-- Menú y aplicación -->
+  <script src="js/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
